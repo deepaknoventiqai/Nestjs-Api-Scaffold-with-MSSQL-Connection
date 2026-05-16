@@ -4,7 +4,6 @@ import { messageFactory, messages } from '@app/shared/messages.shared';
 import { HttpStatus } from '@nestjs/common';
 import { Sequelize } from 'sequelize-typescript';
 import { MsSqlConstants } from './constants.mssql';
-// import { models } from './models.connection.mssql';
 
 export const sequelizeProvider = [
 	{
@@ -14,7 +13,7 @@ export const sequelizeProvider = [
 			try {
 				const dbConfig = _appConfigSvc.get('db').mssql;
 				sequelize = new Sequelize({ ...dbConfig, logging: console.log });
-				sequelize.addModels([]);
+				sequelize.addModels([]); //add model classes here instead of empty array
 				await sequelize.authenticate();
 				_logger.log(messages.S3, 200);
 				return sequelize;

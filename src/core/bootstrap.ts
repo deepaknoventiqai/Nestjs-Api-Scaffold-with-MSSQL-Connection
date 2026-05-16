@@ -1,10 +1,8 @@
 import { AppConfigService } from '@app/config/appconfig.service';
-// import { shouldCompress } from '@app/core/compressions/compression';
 import AppLogger from '@app/core/logger/app-logger';
 import { ErrorHandler, ResponseHandler } from '@app/core/middleware';
 import { setupSwagger } from '@app/core/swagger/doc.swagger';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-// import * as compression from 'compression';
 import cors from 'cors';
 import { corsOptions } from '@app/core/cors.config';
 import { json, urlencoded } from 'express';
@@ -18,7 +16,6 @@ export default function bootstrap(app: INestApplication, appConfigSvcObj: AppCon
 	app.use(json({ limit: '10mb' }));
 	app.use(urlencoded({ limit: '10mb', extended: true }));
 	app.use(helmet());
-	// app.use(compression({ filter: shouldCompress, threshold: 0 }));
 
 	// CORS
 	app.use(cors(corsOptions));

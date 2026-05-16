@@ -1,12 +1,15 @@
+import { AppResponse } from '@app/shared/appresponse.shared';
 import { Controller, Get } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
 
+@ApiTags('Status')
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+	constructor(private readonly _appService: AppService) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
-  }
+	@Get('status')
+	status(): Promise<AppResponse> {
+		return this._appService.status();
+	}
 }
